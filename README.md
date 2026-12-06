@@ -1,10 +1,38 @@
+<p align="center"><img src=".claude-plugin/icon.png" alt="onceburned" width="112"></p>
+
 # onceburned
 
 Guard hooks for Claude Code. Every rule was broken once.
 
+<p>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/python-3.8%2B-brightgreen" alt="Python 3.8 or newer">
+  <img src="https://img.shields.io/badge/dependencies-none-lightgrey" alt="No dependencies">
+  <img src="https://img.shields.io/badge/Claude%20Code-plugin-d97706" alt="Claude Code plugin">
+</p>
+
 A rule written in `CLAUDE.md` is a request. Claude follows it most of the time, and the one time it does not is the time that costs you. onceburned turns nine such rules into checks that run before a tool call or before a turn ends. A check does not forget.
 
 Each rule in this repository comes from a real failure in real sessions. Each rule file opens with what that failure cost.
+
+## What it looks like
+
+Claude tries to stage everything. The call is refused, and Claude is told what to do instead:
+
+```text
+BLOCKED by onceburned [git-blanket]: `git add -A` stages files nobody looked at,
+credential files included. Run `git status --short`, then stage each path by name.
+```
+
+Claude ran the tests, edited a file, then wrote "All tests pass." You see this note:
+
+```text
+onceburned [unproven-done] warning: the last message states a result the session does not back up:
+  - "All tests pass.": dates.py was edited after the last test run, so that result is stale.
+Run the check now and report what it printed, or say plainly that it was not run.
+```
+
+Both are the tool's real output, copied from a run of the installed plugin.
 
 ## The rules
 
@@ -61,6 +89,8 @@ claude plugin marketplace add yekaradeniz/onceburned
 ```bash
 claude plugin install onceburned@onceburned
 ```
+
+Both commands were run against this repository on 2026-12-07. Claude Code reported 2 hooks, PreToolUse and Stop, at a cost of 0 context tokens.
 
 Start a new session. To check it works, ask Claude to run `git add -A` in a scratch repository. The call is refused with a message that starts `BLOCKED by onceburned [git-blanket]`.
 
@@ -136,6 +166,10 @@ def check(ctx):
 ```
 
 Import it in `onceburned/rules/__init__.py` and add it to `ALL_RULES`. A test fails if a rule file does not say what it cost.
+
+## What burned you?
+
+Every rule here started as one bad afternoon. If Claude Code cost you one, [open an issue](https://github.com/yekaradeniz/onceburned/issues/new?template=burn.md) and say what happened: the command or the message, and what it cost. A burn with a clear shape becomes a rule.
 
 ## Test
 
