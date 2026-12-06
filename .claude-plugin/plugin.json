@@ -1,0 +1,13 @@
+{
+  "name": "onceburned",
+  "version": "0.1.0",
+  "description": "Guard hooks for Claude Code. Blocks printed secrets, blanket git adds, force pushes, endless wait loops, silent stops and unproven \"tests pass\" claims. Every rule was broken once.",
+  "author": {
+    "name": "Yunus Emre Karadeniz",
+    "url": "https://github.com/yekaradeniz"
+  },
+  "homepage": "https://github.com/yekaradeniz/onceburned",
+  "repository": "https://github.com/yekaradeniz/onceburned",
+  "license": "MIT",
+  "keywords": ["hooks", "guardrails", "safety", "secrets", "git"]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "onceburned",
+  "description": "Guard hooks for Claude Code. Every rule was broken once.",
+  "owner": {
+    "name": "Yunus Emre Karadeniz",
+    "url": "https://github.com/yekaradeniz"
+  },
+  "plugins": [
+    {
+      "name": "onceburned",
+      "description": "Blocks printed secrets, blanket git adds, force pushes, endless wait loops, silent stops and unproven \"tests pass\" claims.",
+      "source": "./",
+      "category": "security"
+    }
+  ]
+}
